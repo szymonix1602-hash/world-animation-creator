@@ -1,5 +1,107 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pl">
-<head><meta charset="utf-8"><title>WORLD ANIMATION CREATOR</title></head>
-<body><h1>WORLD ANIMATION CREATOR</h1></body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>WORLD ANIMATION CREATOR</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">W</span><div><strong>WORLD</strong><small>ANIMATION CREATOR</small></div></div>
+      <nav class="nav" aria-label="Główna nawigacja">
+        <button class="nav-item active" data-panel="studio">◈ <span>Studio</span></button>
+        <button class="nav-item" data-panel="countries">▣ <span>Kraje</span></button>
+        <button class="nav-item" data-panel="history">⌛ <span>Historia</span></button>
+        <button class="nav-item" data-panel="gallery">▦ <span>Galeria</span></button>
+      </nav>
+      <button class="ai-card" id="aiShort"><span>✦</span><div><strong>Asystent AI</strong><small>Generuj świat</small></div></button>
+      <div class="sidebar-footer"><button id="themeToggle">◐</button><button id="settingsBtn">⚙</button></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="project-name"><span class="status-dot"></span><span id="projectTitle">Nowa Europa 2050</span><button id="renameBtn">✎</button></div>
+        <div class="top-actions">
+          <button class="icon-button" id="undoBtn" title="Cofnij">↶</button>
+          <button class="icon-button" id="redoBtn" title="Ponów">↷</button>
+          <button class="secondary-button" id="saveBtn">Zapisz</button>
+          <button class="primary-button" id="exportBtn">Eksportuj ⌄</button>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <div class="left-tools">
+          <button class="tool active" data-tool="select" title="Wybierz">↖</button>
+          <button class="tool" data-tool="draw" title="Rysuj granice">⌁</button>
+          <button class="tool" data-tool="move" title="Przesuń mapę">✥</button>
+          <button class="tool" data-tool="city" title="Dodaj miasto">●</button>
+          <span></span>
+          <button class="tool" id="zoomIn" title="Przybliż">＋</button>
+          <button class="tool" id="zoomOut" title="Oddal">－</button>
+        </div>
+
+        <div class="canvas-wrap" id="canvasWrap">
+          <div class="view-tabs">
+            <button class="view-tab active" data-view="europe">Europa</button>
+            <button class="view-tab" data-view="world">Świat</button>
+            <button class="view-tab" data-view="custom">Własna mapa</button>
+          </div>
+          <svg id="mapSvg" viewBox="0 0 1200 650" aria-label="Interaktywna mapa">
+            <defs>
+              <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#ffffff" stroke-opacity=".035" stroke-width="1"/></pattern>
+              <filter id="glow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <rect width="1200" height="650" fill="#111923"/>
+            <rect width="1200" height="650" fill="url(#grid)"/>
+            <g id="mapLayer"></g>
+            <g id="citiesLayer"></g>
+            <g id="drawLayer"></g>
+          </svg>
+          <div class="map-controls"><button id="fitBtn">⌗ Dopasuj</button><button id="gridBtn">⌘ Siatka</button></div>
+        </div>
+
+        <aside class="properties-panel" id="propertiesPanel">
+          <div class="panel-head"><div><small>WYBRANY ELEMENT</small><h2 id="selectedName">Zjednoczona Europa</h2></div><button id="closePanel">×</button></div>
+          <div class="flag-preview" id="flagPreview"><span id="flagStar">★</span></div>
+          <label>Nazwa państwa<input id="countryName" value="Zjednoczona Europa"></label>
+          <div class="field-row"><label>Kolor<input type="color" id="countryColor" value="#6c63ff"></label><label>Stolica<input id="capitalName" value="Bruksela"></label></div>
+          <div class="stats-grid">
+            <div><small>LUDNOŚĆ</small><strong id="populationValue">448 mln</strong></div>
+            <div><small>POWIERZCHNIA</small><strong id="areaValue">4,23 mln km²</strong></div>
+          </div>
+          <label>Ustrój<select id="governmentValue"><option>Unia federalna</option><option>Republika</option><option>Monarchia</option><option>Konfederacja</option><option>Teokracja</option></select></label>
+          <label>Historia<textarea id="historyValue" rows="4">Narodziny kontynentalnej wspólnoty po referendum z 2048 roku.</textarea></label>
+          <button class="primary-button full" id="applyCountry">Zastosuj zmiany</button>
+        </aside>
+      </section>
+
+      <section class="timeline">
+        <div class="timeline-head"><div><span class="play-dot">▶</span><strong>Oś czasu</strong><small id="sceneCount">3 sceny</small></div><div class="timeline-actions"><button id="addScene">＋ Dodaj scenę</button><button id="playTimeline">▶ Odtwórz</button></div></div>
+        <div class="timeline-body">
+          <div class="time-ruler"><span>2028</span><span>2032</span><span>2036</span><span>2040</span><span>2044</span><span>2048</span><span>2052</span></div>
+          <div class="tracks">
+            <div class="track"><span class="track-label">Kraje</span><div class="track-line"><button class="clip clip-blue" data-year="2028" style="left:4%;width:22%">Powstanie inicjatywy</button><button class="clip clip-violet" data-year="2048" style="left:34%;width:27%">Referendum</button><button class="clip clip-green" data-year="2052" style="left:67%;width:27%">Zjednoczenie</button></div></div>
+            <div class="track"><span class="track-label">Granice</span><div class="track-line"><button class="clip clip-orange" data-year="2048" style="left:25%;width:33%">Zmiana granic</button></div></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">×</button>
+      <div class="modal-icon">✦</div>
+      <h2>Generuj świat z AI</h2>
+      <p>Opisz, co ma powstać. Przykład: „Stwórz 12 państw w Europie”.</p>
+      <textarea id="aiPrompt" rows="4">Stwórz alternatywną Europę z pięcioma regionalnymi państwami</textarea>
+      <button class="primary-button full" id="generateWorld">Wygeneruj świat</button>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
 </html>
